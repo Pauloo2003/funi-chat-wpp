@@ -1,0 +1,10 @@
+{
+  "watch": ["src"],
+  "ext": "js,mjs,cjs",
+  "ignore": [
+    "storage/**",
+    "prisma/dev.db",
+    "prisma/dev.db-journal",
+    "node_modules/**"
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules
+.env
+.DS_Store
+backend/node_modules
+frontend/node_modules
+backend/prisma/dev.db
+backend/prisma/dev.db-journal
+backend/storage/baileys_auth
+backend/storage/media
+backend/src/storage/baileys_auth
+frontend/dist
+jsonexample.json

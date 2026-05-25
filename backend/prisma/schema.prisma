@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id               Int              @id @default(autoincrement())
+  phone            String           @unique
+  name             String?
+  allowAutomation  Boolean          @default(false)
+  isPersonal       Boolean          @default(false)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  messages         Message[]
+  funnelProgress   FunnelProgress[]
+}
+
+model AppSetting {
+  id                        Int     @id @default(1)
+  automationGlobalEnabled   Boolean @default(false)
+}
+
+model Message {
+  id         Int      @id @default(autoincrement())
+  leadId     Int
+  direction  String
+  type       String
+  text       String?
+  mediaUrl   String?
+  messageId  String?
+  createdAt  DateTime @default(now())
+  lead       Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId, createdAt])
+}
+
+model MediaAsset {
+  id        Int      @id @default(autoincrement())
+  name      String?
+  type      String
+  mimeType  String
+  filePath  String
+  size      Int      @default(0)
+  sourceId  String?
+  createdAt DateTime @default(now())
+
+  @@index([type])
+  @@index([sourceId])
+}
+
+model Funnel {
+  id             Int              @id @default(autoincrement())
+  name           String
+  isActive       Boolean          @default(false)
+  // SQLite does not support native Json type in all environments,
+  // store funnel definition as a JSON string for compatibility.
+  definition     String
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  funnelProgress FunnelProgress[]
+}
+
+model FunnelProgress {
+  id              Int      @id @default(autoincrement())
+  leadId          Int
+  funnelId        Int
+  currentStep     Int      @default(0)
+  status          String   @default("active")
+  lastInboundText String?
+  waitingSince    DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  lead            Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  funnel          Funnel   @relation(fields: [funnelId], references: [id], onDelete: Cascade)
+
+  @@unique([leadId, funnelId])
+  @@index([status])
+}

@@ -1,0 +1,13 @@
+{
+  "name": "funilchat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bash -c \"npm --prefix backend run dev & npm --prefix frontend run dev\"",
+    "start:all": "bash start.sh",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start:backend": "npm --prefix backend run dev",
+    "start:frontend": "npm --prefix frontend run dev"
+  }
+}
