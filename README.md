@@ -146,3 +146,4 @@ Arquivo de referencia no projeto: `jsonexample.json` (salve o conteudo no disco 
 - Projeto pensado como MVP simples, limpo e organizado para evolucao futura para SaaS.
 - Sem microservicos, Docker, websocket complexo ou filas avancadas.
 - Para envio de audio/imagem, use URL publica do arquivo.
+# funi-chat-wpp
